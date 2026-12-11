@@ -113,10 +113,6 @@ into, and makes it if it is missing. An image is a PNG 6 inches wide at 300 dots
 width it is printed at. A table is written twice from the same rows: as Markdown, and as a LaTeX
 `tabular`, which needs the `booktabs` package. No caption is written.
 
-The numbers in a figure or a table are those the experiments in this repository produce, and can
-differ from the digits printed in the paper. Each read-out is quoted at the layer chosen on
-validation strings, and each experiment draws its own strings.
-
 A script stops and writes nothing when a result it needs is not saved. Its message names each
 missing result, the folder it looked in, and the command that makes it. With `--results`, each
 command sets `BELIEF_STATE_GEOMETRY_RESULTS` to that folder, so the experiment saves where the
@@ -178,11 +174,10 @@ memory or swap for it. Install the extra and name the scratch folder first:
     pip install -e ".[pretrained]"
     export BELIEF_STATE_GEOMETRY_SCRATCH=/path/on/a/fast/local/disk
 
-The fine-tuned models need their adapters, which are not published yet (see Results); the section
-Pretrained models says where the code looks for them. A script checks every model named on its
-command line before it loads the first, so a missing adapter stops it at its start. The base
-models need no adapter. The three 8B items of the table of figures read only `llada-base` and
-`llama-base`, from three commands:
+The fine-tuned models need their adapters; the section Pretrained models says where the code
+looks for them. A script checks every model named on its command line before it loads the first,
+so a missing adapter stops it at its start. The base models need no adapter. The three 8B items
+of the table of figures read only `llada-base` and `llama-base`, from three commands:
 
     python experiments/masking_grid.py llada-base
     python experiments/layer_fade.py llada-base
@@ -221,11 +216,8 @@ conditions together, so it skips a model only when both are saved, and otherwise
 
     python experiments/masking_grid.py --skip-saved
 
-The results these experiments save will be published here; they and the adapters are not
-published yet. Until then, the results of the small models are made by running their
-experiments, as the table of figures gives them, and the three 8B items cannot be drawn without a
-run on a GPU. A fresh copy of this folder holds no results: `results/` is made by the first
-experiment that saves one, and git ignores it.
+A fresh copy of this folder holds no results: `results/` is made by the first experiment that
+saves one, and git ignores it.
 
 `belief_state_geometry.statistics.grid_summary` gathers the cells of one model's masking grid from
 the `probe` and `shuffled` that each cell saved: the lowest and highest test R² of a cell, the

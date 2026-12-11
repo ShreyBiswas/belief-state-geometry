@@ -198,5 +198,5 @@ def test_the_readme_links_only_to_files_of_this_folder_and_gives_no_download():
         # a file of this folder: neither ../LICENSE nor an absolute path, though either is a file
         found = (ROOT / link).resolve()
         assert found.is_relative_to(ROOT) and found.is_file(), link
-    # the results and the adapters are not published yet, so no address and no download command
+    # no address and no download command
     assert "://" not in text and "hf download" not in text
