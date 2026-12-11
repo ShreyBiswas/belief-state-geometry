@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]  # 77 is the first to take an SPDX expression as license
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "belief-state-geometry"
+version = "0.1.0"
+description = "Exact beliefs of hidden Markov processes, and read-outs of them from sequence models"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Shrey Biswas" }]
+requires-python = ">=3.12"
+dependencies = ["numpy>=2", "torch", "safetensors"]
+
+[project.optional-dependencies]
+figures = ["matplotlib"]
+pretrained = ["transformers==4.46.3", "peft==0.14.0", "accelerate"]
+test = ["pytest", "ruff", "matplotlib"]
+
+[tool.setuptools]
+packages = ["belief_state_geometry"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "figures"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = [".", "figures"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP"]

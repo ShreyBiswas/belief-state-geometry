@@ -1,0 +1,7 @@
+results/
+trained/
+__pycache__/
+*.egg-info/
+.venv/
+adapters/
+figures/out/
