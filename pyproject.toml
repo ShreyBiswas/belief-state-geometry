@@ -14,7 +14,7 @@ dependencies = ["numpy>=2", "torch", "safetensors"]
 
 [project.optional-dependencies]
 figures = ["matplotlib"]
-pretrained = ["transformers==4.46.3", "peft==0.14.0", "accelerate"]
+pretrained = ["transformers==5.10.1", "peft==0.14.0", "accelerate"]
 test = ["pytest", "ruff", "matplotlib"]
 
 [tool.setuptools]
